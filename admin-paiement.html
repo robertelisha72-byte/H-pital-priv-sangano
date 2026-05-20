@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Historique paiements</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo"><h1>💰 Historique des paiements</h1></div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="naviguerVers('admin-robert.html')">← Retour</button>
+                <button class="nav-btn" onclick="naviguerVers('index.html')">🏠 Accueil</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>💰 Tous les paiements effectués</h1>
+        
+        <div class="stats-grid">
+            <div class="stat-card"><h3>Total encaissé</h3><div class="number" id="total-encaisse">0</div></div>
+            <div class="stat-card"><h3>Nombre de transactions</h3><div class="number" id="nb-transactions">0</div></div>
+        </div>
+        
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Patient</th>
+                    <th>Montant</th>
+                    <th>Méthode</th>
+                    <th>Date</th>
+                    <th>Détails</th>
+                </tr>
+            </thead>
+            <tbody id="paiements-list"></tbody>
+        </table>
+    </div>
+
+    <footer><p>2026 Hôpital Privé Sangano</p>
+         <i>Ir Robert admin</i>
+    </footer>
+    <script src="script.js"></script>
+    <script>
+        function afficherPaiements() {
+            const tbody = document.getElementById('paiements-list');
+            if(!tbody) return;
+            tbody.innerHTML = '';
+            let total = 0;
+            paiementsHistorique.forEach(p => {
+                total += p.montant;
+                const row = tbody.insertRow();
+                row.insertCell(0).textContent = p.id;
+                row.insertCell(1).textContent = p.patientNom;
+                row.insertCell(2).textContent = p.montant.toLocaleString() + ' FCFA';
+                row.insertCell(3).textContent = p.methode;
+                row.insertCell(4).textContent = p.date;
+                row.insertCell(5).innerHTML = `<button class="btn" onclick="afficherDetails(${p.id})">📋 Voir</button>`;
+            });
+            document.getElementById('total-encaisse').textContent = total.toLocaleString() + ' FCFA';
+            document.getElementById('nb-transactions').textContent = paiementsHistorique.length;
+        }
+        
+        function afficherDetails(id) {
+            const paiement = paiementsHistorique.find(p => p.id === id);
+            if(paiement) {
+                let details = `Facture #${paiement.id}\nPatient: ${paiement.patientNom}\n\nSoins:\n`;
+                paiement.soins.forEach(s => {
+                    details += `- ${s.nom}: ${s.quantite} x ${s.prix.toLocaleString()} FCFA\n`;
+                });
+                details += `\nTotal: ${paiement.montant.toLocaleString()} FCFA\nMéthode: ${paiement.methode}`;
+                alert(details);
+            }
+        }
+        
+        afficherPaiements();
+    </script>
+</body>
+</html>

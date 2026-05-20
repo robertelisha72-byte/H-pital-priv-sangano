@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hôpital Sangano - Paiement</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo"><h1>🏥 Hôpital Privé Sangano</h1></div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="naviguerVers('panier-soins.html')">← Retour facture</button>
+                <button class="nav-btn" onclick="naviguerVers('index.html')">🏠 Accueil</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>💳 Paiement des soins</h1>
+        
+        <div class="payment-summary">
+            <h3>Récapitulatif</h3>
+            <div id="cart-summary"></div>
+        </div>
+        
+        <div class="payment-form">
+            <div class="form-group">
+                <label>Mode de paiement</label>
+                <select id="methode-paiement">
+                    <option value="Mobile Money">📱 Mobile Money (Orange Money / MTN)</option>
+                    <option value="Carte bancaire">💳 Carte bancaire</option>
+                    <option value="Espèces">💰 Espèces (au guichet)</option>
+                    <option value="Assurance">🏥 Assurance maladie</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Nom du patient</label>
+                <input type="text" id="patient-nom" placeholder="Nom complet">
+            </div>
+            
+            <div class="form-group">
+                <label>Numéro de téléphone (pour Mobile Money)</label>
+                <input type="tel" placeholder="01 23 45 67">
+            </div>
+            
+            <button id="btn-paiement" class="btn btn-success">✅ Confirmer le paiement</button>
+        </div>
+    </div>
+
+    <footer><p>2024 Hôpital Privé Sangano</p>
+         <i>Ir Robert admin</i>
+    </footer>
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('cart-summary').innerHTML = `
+            <p>Total à payer: <strong>${calculerTotalAvecTVA().toLocaleString()} FCFA</strong></p>
+            <p>Dont TVA médicale (7%): ${calculerTVA().toLocaleString()} FCFA</p>
+        `;
+        if(sessionUtilisateur) {
+            document.getElementById('patient-nom').value = sessionUtilisateur.nom;
+        }
+    </script>
+</body>
+</html>

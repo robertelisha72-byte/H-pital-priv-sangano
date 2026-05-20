@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hôpital Sangano - Nos soins</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo"><h1>🏥 Hôpital Privé Sangano</h1></div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="naviguerVers('index.html')">🏠 Accueil</button>
+                <button class="nav-btn" onclick="naviguerVers('consultations.html')">🩺 Soins</button>
+                <button class="nav-btn" onclick="naviguerVers('panier-soins.html')">🧾 Facture <span id="panier-count" style="background:red; border-radius:50%; padding:0 5px">0</span></button>
+                <button class="nav-btn" onclick="naviguerVers('paiement.html')">💳 Paiement</button>
+                <button class="nav-btn" onclick="naviguerVers('admin-robert.html')">👑 Admin</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>🩺 Nos services et consultations</h1>
+        <p>Sélectionnez les soins que vous souhaitez. Ils seront ajoutés à votre facture.</p>
+        <div id="consultations-grid" class="consultations-grid"></div>
+    </div>
+
+    <footer><p>2026 Hôpital Privé Sangano</p>
+         <i>Ir Robert admin</i>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

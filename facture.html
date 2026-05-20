@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hôpital Sangano - Facture</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo"><h1>🏥 Hôpital Privé Sangano</h1></div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="naviguerVers('index.html')">🏠 Accueil</button>
+                <button class="nav-btn" onclick="naviguerVers('consultations.html')">🩺 Nouvelle consultation</button>
+                <button class="nav-btn" onclick="window.print()">🖨️ Imprimer</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>🧾 Facture officielle</h1>
+        <div id="facture-details"></div>
+    </div>
+
+    <footer><p>2026 Hôpital Privé Sangano</p>
+         <i>Ir Robert admin</i>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

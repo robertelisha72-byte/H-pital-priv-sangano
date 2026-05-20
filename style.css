@@ -1,0 +1,1447 @@
+Je vais créer un site professionnel de 10 pages pour HÔPITAL PRIVÉ SANGANO avec gestion des paiements des patients, connexion, contact et pages administrateur.
+
+📁 Structure des fichiers
+
+```
+hopital-sangano/
+├── index.html
+├── connexion.html
+├── contact.html
+├── paiement.html
+├── consultations.html
+├── panier-soins.html
+├── facture.html
+├── admin-robert.html
+├── admin-patients.html
+├── admin-paiements.html
+├── style.css
+└── script.js
+```
+
+🎨 Code CSS complet (style.css)
+
+```css
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f2b3d 0%, #1b4f6e 100%);
+    min-height: 100vh;
+}
+
+/* Header et Navigation */
+header {
+    background: white;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo h1 {
+    background: linear-gradient(135deg, #0f2b3d, #1b4f6e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 1.8rem;
+}
+
+.logo p {
+    font-size: 0.8rem;
+    color: #1b4f6e;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    padding: 0.5rem 1rem;
+    background: linear-gradient(135deg, #0f2b3d, #1b4f6e);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+
+.nav-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(15,43,61,0.3);
+}
+
+/* Container principal */
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    color: #0f2b3d;
+    margin-bottom: 1rem;
+    border-left: 5px solid #1b4f6e;
+    padding-left: 1rem;
+}
+
+h2 {
+    color: #1b4f6e;
+    margin: 1.5rem 0 1rem;
+}
+
+/* Cartes de service */
+.service-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.service-card {
+    background: #f0f7fc;
+    padding: 1.5rem;
+    border-radius: 15px;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    background: linear-gradient(135deg, #0f2b3d, #1b4f6e);
+    color: white;
+}
+
+.service-card:hover h3 {
+    color: white;
+}
+
+.service-card h3 {
+    margin: 1rem 0;
+    color: #0f2b3d;
+}
+
+.service-icon {
+    font-size: 3rem;
+}
+
+/* Formulaire */
+.login-form, .payment-form {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: #333;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #1b4f6e;
+}
+
+.btn {
+    background: linear-gradient(135deg, #0f2b3d, #1b4f6e);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 5px 15px rgba(15,43,61,0.3);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #c0392b, #e74c3c);
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #a93226, #c0392b);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #1e8449, #27ae60);
+}
+
+.btn-info {
+    background: linear-gradient(135deg, #2980b9, #3498db);
+}
+
+/* Grille des consultations */
+.consultations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.consultation-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 1.2rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+    background: white;
+}
+
+.consultation-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.consultation-price {
+    font-size: 1.4rem;
+    color: #c0392b;
+    font-weight: bold;
+    margin: 0.5rem 0;
+}
+
+.consultation-category {
+    background: #e8f4fd;
+    display: inline-block;
+    padding: 0.2rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    margin: 0.5rem 0;
+}
+
+/* Panier soins */
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.cart-total {
+    text-align: right;
+    font-size: 1.3rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px solid #1b4f6e;
+    font-weight: bold;
+}
+
+/* Tableaux admin */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    overflow-x: auto;
+    display: block;
+}
+
+.admin-table th, .admin-table td {
+    border: 1px solid #ddd;
+    padding: 0.75rem;
+    text-align: left;
+}
+
+.admin-table th {
+    background: linear-gradient(135deg, #0f2b3d, #1b4f6e);
+    color: white;
+}
+
+.admin-table tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+/* Messages */
+.alert {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(-100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Stats dashboard */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #0f2b3d, #1b4f6e);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.stat-card h3 {
+    color: white;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.stat-card .number {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    background: white;
+    margin-top: 2rem;
+    color: #666;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .nav-links {
+        justify-content: center;
+    }
+    
+    .container {
+        margin: 1rem;
+        padding: 1rem;
+    }
+    
+    .cart-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .admin-table {
+        font-size: 0.8rem;
+    }
+}
+
+/* Paiement */
+.payment-summary {
+    background: #f0f7fc;
+    padding: 1.5rem;
+    border-radius: 15px;
+    margin-bottom: 1.5rem;
+}
+
+/* Badge patient */
+.patient-badge {
+    background: #0f2b3d;
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+```
+
+🚀 JavaScript complet (script.js)
+
+```javascript
+// Base de données des soins et consultations
+let consultations = [
+    { id: 1, nom: "Consultation générale", prix: 15000, duree: "30 min", category: "Consultation", disponible: true },
+    { id: 2, nom: "Consultation cardiologue", prix: 35000, duree: "45 min", category: "Spécialiste", disponible: true },
+    { id: 3, nom: "Consultation pédiatre", prix: 20000, duree: "30 min", category: "Spécialiste", disponible: true },
+    { id: 4, nom: "Analyse sanguine", prix: 12000, duree: "24h", category: "Laboratoire", disponible: true },
+    { id: 5, nom: "Radiologie (Radio)", prix: 25000, duree: "1h", category: "Imagerie", disponible: true },
+    { id: 6, nom: "Échographie", prix: 45000, duree: "1h", category: "Imagerie", disponible: true },
+    { id: 7, nom: "Scanner", prix: 85000, duree: "2h", category: "Imagerie", disponible: true },
+    { id: 8, nom: "IRM", prix: 120000, duree: "1h30", category: "Imagerie", disponible: true },
+    { id: 9, nom: "Hospitalisation (jour)", prix: 50000, duree: "24h", category: "Hospitalisation", disponible: true },
+    { id: 10, nom: "Soins infirmiers", prix: 8000, duree: "1h", category: "Soins", disponible: true }
+];
+
+let panierSoins = JSON.parse(localStorage.getItem('panier_sangano')) || [];
+let patients = JSON.parse(localStorage.getItem('patients_sangano')) || [
+    { id: 1, nom: "Robert", email: "robert@sangano.com", role: "admin", motDePasse: "admin123", telephone: "771234567" },
+    { id: 2, nom: "Dr Marie", email: "marie@sangano.com", role: "medecin", motDePasse: "doctor123", telephone: "772345678" },
+    { id: 3, nom: "Jean Dupont", email: "jean@email.com", role: "patient", motDePasse: "patient123", telephone: "773456789" }
+];
+
+let sessionUtilisateur = JSON.parse(sessionStorage.getItem('session_sangano')) || null;
+let paiementsHistorique = JSON.parse(localStorage.getItem('paiements_sangano')) || [];
+
+// Statistiques globales
+let stats = JSON.parse(localStorage.getItem('stats_sangano')) || {
+    totalRecettes: 0,
+    nbPatients: 3,
+    nbConsultations: 0,
+    recettesMois: 0
+};
+
+// Sauvegarder le panier
+function sauvegarderPanier() {
+    localStorage.setItem('panier_sangano', JSON.stringify(panierSoins));
+}
+
+// Ajouter un soin au panier
+function ajouterAuPanier(id) {
+    const consultation = consultations.find(c => c.id === id);
+    if (!consultation) return;
+    
+    if (!consultation.disponible) {
+        afficherMessage("Ce service n'est pas disponible actuellement !", "error");
+        return;
+    }
+    
+    const existant = panierSoins.find(item => item.id === id);
+    if (existant) {
+        existant.quantite++;
+    } else {
+        panierSoins.push({ ...consultation, quantite: 1 });
+    }
+    sauvegarderPanier();
+    afficherMessage(`${consultation.nom} ajouté à la facture !`, "success");
+    if (typeof afficherPanier === 'function') afficherPanier();
+    mettreAJourPanier();
+}
+
+// Retirer du panier
+function retirerDuPanier(id) {
+    panierSoins = panierSoins.filter(item => item.id !== id);
+    sauvegarderPanier();
+    afficherMessage("Soin retiré de la facture", "success");
+    if (typeof afficherPanier === 'function') afficherPanier();
+    mettreAJourPanier();
+}
+
+// Modifier quantité
+function modifierQuantite(id, delta) {
+    const item = panierSoins.find(i => i.id === id);
+    if (item) {
+        const nouvelleQuantite = item.quantite + delta;
+        if (nouvelleQuantite <= 0) {
+            retirerDuPanier(id);
+        } else {
+            item.quantite = nouvelleQuantite;
+            sauvegarderPanier();
+            if (typeof afficherPanier === 'function') afficherPanier();
+            mettreAJourPanier();
+        }
+    }
+}
+
+// Calculer total
+function calculerTotal() {
+    return panierSoins.reduce((total, item) => total + (item.prix * item.quantite), 0);
+}
+
+// Calculer TVA médicale (7%)
+function calculerTVA() {
+    return calculerTotal() * 0.07;
+}
+
+// Calculer total avec TVA
+function calculerTotalAvecTVA() {
+    return calculerTotal() + calculerTVA();
+}
+
+// Afficher message
+function afficherMessage(msg, type) {
+    const container = document.querySelector('.container');
+    if (!container) return;
+    
+    const alertDiv = document.createElement('div');
+    alertDiv.className = `alert alert-${type}`;
+    alertDiv.textContent = msg;
+    container.insertBefore(alertDiv, container.firstChild);
+    
+    setTimeout(() => alertDiv.remove(), 3000);
+}
+
+// Mettre à jour l'affichage du panier dans la navbar
+function mettreAJourPanier() {
+    const panierCount = document.getElementById('panier-count');
+    if (panierCount) {
+        const totalItems = panierSoins.reduce((sum, item) => sum + item.quantite, 0);
+        panierCount.textContent = totalItems;
+    }
+}
+
+// Traiter le paiement
+function traiterPaiement(methode) {
+    if (panierSoins.length === 0) {
+        afficherMessage("Aucun soin sélectionné !", "error");
+        return false;
+    }
+    
+    const total = calculerTotalAvecTVA();
+    const patient = sessionUtilisateur;
+    
+    if (!patient) {
+        afficherMessage("Veuillez vous connecter pour payer", "error");
+        return false;
+    }
+    
+    // Enregistrer le paiement
+    const paiement = {
+        id: paiementsHistorique.length + 1,
+        patientNom: patient.nom,
+        patientEmail: patient.email,
+        montant: total,
+        methode: methode,
+        date: new Date().toLocaleString(),
+        soins: [...panierSoins]
+    };
+    
+    paiementsHistorique.push(paiement);
+    localStorage.setItem('paiements_sangano', JSON.stringify(paiementsHistorique));
+    
+    // Mettre à jour les stats
+    stats.totalRecettes += total;
+    stats.nbConsultations += panierSoins.length;
+    stats.recettesMois += total;
+    localStorage.setItem('stats_sangano', JSON.stringify(stats));
+    
+    afficherMessage(`Paiement de ${total} FCFA effectué avec succès !`, "success");
+    
+    // Vider le panier
+    panierSoins = [];
+    sauvegarderPanier();
+    mettreAJourPanier();
+    
+    return true;
+}
+
+// Navigation
+function naviguerVers(page) {
+    window.location.href = page;
+}
+
+// Vérifier si admin
+function estAdmin() {
+    return sessionUtilisateur && sessionUtilisateur.role === "admin";
+}
+
+// Vérifier si médecin
+function estMedecin() {
+    return sessionUtilisateur && sessionUtilisateur.role === "medecin";
+}
+
+// Déconnexion
+function deconnexion() {
+    sessionStorage.removeItem('session_sangano');
+    sessionUtilisateur = null;
+    afficherMessage("Déconnecté avec succès", "success");
+    setTimeout(() => naviguerVers('index.html'), 1000);
+}
+
+// Afficher les consultations sur la page
+function afficherConsultations() {
+    const grid = document.getElementById('consultations-grid');
+    if (!grid) return;
+    
+    grid.innerHTML = '';
+    consultations.forEach(consultation => {
+        const card = document.createElement('div');
+        card.className = 'consultation-card';
+        card.innerHTML = `
+            <span class="consultation-category">${consultation.category}</span>
+            <h3>${consultation.nom}</h3>
+            <p>⏱️ Durée: ${consultation.duree}</p>
+            <p class="consultation-price">${consultation.prix.toLocaleString()} FCFA</p>
+            <button class="btn" onclick="ajouterAuPanier(${consultation.id})">➕ Ajouter à la facture</button>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+// Afficher le panier
+function afficherPanier() {
+    const cartItems = document.getElementById('cart-items');
+    const cartTotal = document.getElementById('cart-total');
+    const cartTVA = document.getElementById('cart-tva');
+    const cartGrandTotal = document.getElementById('cart-grand-total');
+    
+    if (!cartItems) return;
+    
+    if (panierSoins.length === 0) {
+        cartItems.innerHTML = '<p style="text-align:center">Aucun soin dans la facture</p>';
+        if (cartTotal) cartTotal.innerHTML = 'Total HT: 0 FCFA';
+        if (cartTVA) cartTVA.innerHTML = 'TVA (7%): 0 FCFA';
+        if (cartGrandTotal) cartGrandTotal.innerHTML = 'Total TTC: 0 FCFA';
+        return;
+    }
+    
+    cartItems.innerHTML = '';
+    panierSoins.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+            <div style="flex:2">
+                <strong>${item.nom}</strong><br>
+                <small>${item.prix.toLocaleString()} FCFA</small>
+            </div>
+            <div style="flex:1; text-align:center">
+                <button class="btn" onclick="modifierQuantite(${item.id}, -1)" style="padding:0.3rem 0.8rem">-</button>
+                <span style="margin:0 0.8rem">${item.quantite}</span>
+                <button class="btn" onclick="modifierQuantite(${item.id}, 1)" style="padding:0.3rem 0.8rem">+</button>
+            </div>
+            <div style="flex:1; text-align:right">
+                <strong>${(item.prix * item.quantite).toLocaleString()} FCFA</strong><br>
+                <button class="btn btn-danger" onclick="retirerDuPanier(${item.id})" style="padding:0.2rem 0.5rem; font-size:0.7rem">🗑 Supprimer</button>
+            </div>
+        `;
+        cartItems.appendChild(div);
+    });
+    
+    const totalHT = calculerTotal();
+    const tva = calculerTVA();
+    const totalTTC = calculerTotalAvecTVA();
+    
+    if (cartTotal) cartTotal.innerHTML = `💰 Total HT: ${totalHT.toLocaleString()} FCFA`;
+    if (cartTVA) cartTVA.innerHTML = `📊 TVA (7%): ${tva.toLocaleString()} FCFA`;
+    if (cartGrandTotal) cartGrandTotal.innerHTML = `💵 Total à payer: ${totalTTC.toLocaleString()} FCFA`;
+}
+
+// Initialisation
+document.addEventListener('DOMContentLoaded', function() {
+    // Mettre à jour l'affichage de la session
+    const sessionSpan = document.getElementById('session-user');
+    if (sessionSpan && sessionUtilisateur) {
+        sessionSpan.textContent = `👤 ${sessionUtilisateur.nom} (${sessionUtilisateur.role})`;
+    }
+    
+    const deconnexionBtn = document.getElementById('btn-deconnexion');
+    if (deconnexionBtn) {
+        deconnexionBtn.addEventListener('click', deconnexion);
+    }
+    
+    mettreAJourPanier();
+    
+    // Page connexion
+    const loginForm = document.getElementById('login-form');
+    if (loginForm) {
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            const user = patients.find(u => u.email === email && u.motDePasse === password);
+            if (user) {
+                sessionUtilisateur = user;
+                sessionStorage.setItem('session_sangano', JSON.stringify(user));
+                afficherMessage(`Bienvenue ${user.nom} !`, "success");
+                setTimeout(() => naviguerVers('index.html'), 1000);
+            } else {
+                afficherMessage("Email ou mot de passe incorrect", "error");
+            }
+        });
+    }
+    
+    // Page consultations
+    if (window.location.pathname.includes('consultations.html')) {
+        afficherConsultations();
+    }
+    
+    // Page panier
+    if (window.location.pathname.includes('panier-soins.html')) {
+        afficherPanier();
+    }
+    
+    // Page paiement
+    const paiementBtn = document.getElementById('btn-paiement');
+    if (paiementBtn) {
+        paiementBtn.addEventListener('click', function() {
+            const methode = document.getElementById('methode-paiement')?.value || 'Espèces';
+            if (traiterPaiement(methode)) {
+                setTimeout(() => naviguerVers('facture.html'), 1500);
+            }
+        });
+    }
+    
+    // Page facture
+    if (window.location.pathname.includes('facture.html')) {
+        afficherDerniereFacture();
+    }
+    
+    // Contact form
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            afficherMessage("Message envoyé ! L'hôpital vous répondra dans 24h.", "success");
+            contactForm.reset();
+        });
+    }
+});
+
+// Afficher la dernière facture
+function afficherDerniereFacture() {
+    const factureDiv = document.getElementById('facture-details');
+    if (!factureDiv) return;
+    
+    const dernierPaiement = paiementsHistorique[paiementsHistorique.length - 1];
+    
+    if (!dernierPaiement || panierSoins.length === 0 || paiementsHistorique.length === 0) {
+        factureDiv.innerHTML = '<p class="alert alert-info">Aucune facture récente. Veuillez d\'abord effectuer un paiement.</p>';
+        return;
+    }
+    
+    const date = new Date().toLocaleString();
+    
+    factureDiv.innerHTML = `
+        <div style="text-align:center; margin-bottom:2rem">
+            <h2>🏥 HÔPITAL PRIVÉ SANGANO</h2>
+            <p>N° Facture: ${dernierPaiement.id}</p>
+            <p>Date: ${dernierPaiement.date}</p>
+            <p>Patient: ${dernierPaiement.patientNom}</p>
+        </div>
+        <table class="admin-table">
+            <thead>
+                <tr><th>Service</th><th>Quantité</th><th>Prix unitaire</th><th>Total</th></tr>
+            </thead>
+            <tbody>
+                ${dernierPaiement.soins.map(item => `
+                    <tr>
+                        <td>${item.nom}</td>
+                        <td>${item.quantite}</td>
+                        <td>${item.prix.toLocaleString()} FCFA</td>
+                        <td>${(item.prix * item.quantite).toLocaleString()} FCFA</td>
+                    </tr>
+                `).join('')}
+            </tbody>
+        </table>
+        <div style="margin-top:1rem; text-align:right">
+            <p>Total HT: ${(dernierPaiement.montant / 1.07).toLocaleString()} FCFA</p>
+            <p>TVA (7%): ${(dernierPaiement.montant - (dernierPaiement.montant / 1.07)).toLocaleString()} FCFA</p>
+            <h3>Total TTC: ${dernierPaiement.montant.toLocaleString()} FCFA</h3>
+            <p>Méthode de paiement: ${dernierPaiement.methode}</p>
+        </div>
+        <div style="text-align:center; margin-top:2rem">
+            <p>Merci pour votre confiance !</p>
+            <p>📞 Contact: +225 01 23 45 67</p>
+        </div>
+    `;
+}
+```
+
+📄 Page 1 - Accueil (index.html)
+
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hôpital Privé Sangano - Accueil</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <h1>🏥 HÔPITAL PRIVÉ SANGANO</h1>
+                <p>Des soins de qualité, au service de votre santé</p>
+            </div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="naviguerVers('index.html')">🏠 Accueil</button>
+                <button class="nav-btn" onclick="naviguerVers('consultations.html')">🩺 Consultations</button>
+                <button class="nav-btn" onclick="naviguerVers('panier-soins.html')">🧾 Ma facture <span id="panier-count" style="background:red; border-radius:50%; padding:0 5px; margin-left:5px">0</span></button>
+                <button class="nav-btn" onclick="naviguerVers('paiement.html')">💳 Paiement</button>
+                <button class="nav-btn" onclick="naviguerVers('contact.html')">📞 Contact</button>
+                <button class="nav-btn" onclick="naviguerVers('connexion.html')">🔑 Connexion</button>
+                <span id="session-user" style="margin-left: 1rem; color: #1b4f6e;"></span>
+                <button id="btn-deconnexion" class="nav-btn btn-danger">🚪 Déconnexion</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Bienvenue à l'Hôpital Privé Sangano</h1>
+        <p style="font-size:1.1rem; margin-bottom:1.5rem">Votre santé est notre priorité. Paiement sécurisé et services de qualité.</p>
+        
+        <div class="service-cards">
+            <div class="service-card" onclick="naviguerVers('consultations.html')">
+                <div class="service-icon">🩺</div>
+                <h3>Consultations</h3>
+                <p>Médecine générale et spécialisée</p>
+            </div>
+            <div class="service-card" onclick="naviguerVers('consultations.html')">
+                <div class="service-icon">🩻</div>
+                <h3>Imagerie médicale</h3>
+                <p>Radio, Scanner, IRM, Échographie</p>
+            </div>
+            <div class="service-card" onclick="naviguerVers('consultations.html')">
+                <div class="service-icon">🔬</div>
+                <h3>Laboratoire</h3>
+                <p>Analyses sanguines et biologiques</p>
+            </div>
+            <div class="service-card" onclick="naviguerVers('consultations.html')">
+                <div class="service-icon">🏥</div>
+                <h3>Hospitalisation</h3>
+                <p>Chambres modernes et confortables</p>
+            </div>
+        </div>
+        
+        <h2>⭐ Nos atouts</h2>
+        <ul style="margin-left:2rem; line-height:2">
+            <li>👨‍⚕️ Médecins expérimentés disponibles 24h/24</li>
+            <li>💳 Paiement sécurisé (Mobile Money, Carte, Espèces)</li>
+            <li>📋 Facturation électronique immédiate</li>
+            <li>🏆 Agréé par l'État depuis 2010</li>
+        </ul>
+        
+        <div style="background:#f0f7fc; padding:1.5rem; border-radius:15px; margin-top:1.5rem">
+            <h2>🕐 Horaires d'ouverture</h2>
+            <p>📍 Urgences: 24h/24 - 7j/7<br>
+            🩺 Consultations: Lundi - Samedi: 8h00 - 19h00<br>
+            📞 Service client: +225 01 23 45 67</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Hôpital Privé Sangano - Fondateur: Robert | Des soins pour tous</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+```
+
+📄 Page 2 - Connexion (connexion.html)
+
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hôpital Sangano - Connexion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo"><h1>🏥 Hôpital Privé Sangano</h1></div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="naviguerVers('index.html')">🏠 Accueil</button>
+                <button class="nav-btn" onclick="naviguerVers('connexion.html')">🔑 Connexion</button>
+                <button class="nav-btn" onclick="naviguerVers('contact.html')">📞 Contact</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>🔐 Connexion à votre espace patient</h1>
+        <form id="login-form" class="login-form">
+            <div class="form-group">
+                <label>📧 Email</label>
+                <input type="email" id="email" required placeholder="exemple@email.com">
+            </div>
+            <div class="form-group">
+                <label>🔒 Mot de passe</label>
+                <input type="password" id="password" required placeholder="Entrez votre mot de passe">
+            </div>
+            <button type="submit" class="btn">Se connecter</button>
+        </form>
+        <div style="margin-top: 2rem; padding:1rem; background:#f0f7fc; border-radius:10px">
+            <p style="text-align: center; margin:0"><strong>🔑 Comptes de démonstration:</strong><br>
+            👑 Admin Robert: robert@sangano.com / admin123<br>
+            👩‍⚕️ Dr Marie: marie@sangano.com / doctor123<br>
+            👤 Patient: jean@email.com / patient123</p>
+        </div>
+    </div>
+
+    <footer><p>&copy; 2024 Hôpital Privé Sangano</p></footer>
+    <script src="script.js"></script>
+</body>
+</html>
+```
+
+📄 Page 3 - Contact (contact.html)
+
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hôpital Sangano - Contact</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo"><h1>🏥 Hôpital Privé Sangano</h1></div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="naviguerVers('index.html')">🏠 Accueil</button>
+                <button class="nav-btn" onclick="naviguerVers('consultations.html')">🩺 Consultations</button>
+                <button class="nav-btn" onclick="naviguerVers('connexion.html')">🔑 Connexion</button>
+                <button class="nav-btn" onclick="naviguerVers('contact.html')">📞 Contact</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>📞 Contactez l'Hôpital Sangano</h1>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap:2rem">
+            <div>
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label>Votre nom complet</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Votre email</label>
+                        <input type="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Téléphone</label>
+                        <input type="tel" placeholder="01 23 45 67">
+                    </div>
+                    <div class="form-group">
+                        <label>Votre message</label>
+                        <textarea rows="5" required placeholder="Décrivez votre besoin..."></textarea>
+                    </div>
+                    <button type="submit" class="btn">📨 Envoyer le message</button>
+                </form>
+            </div>
+            <div>
+                <h2>📍 Nos coordonnées</h2>
+                <p><strong>📞 Urgences 24h/24:</strong> +225 01 23 45 67</p>
+                <p><strong>📧 Email:</strong> contact@sangano.ci</p>
+                <p><strong>📍 Adresse:</strong> Boulevard de la Paix, Abidjan - Côte d'Ivoire</p>
+                
+                <h2>🕐 Horaires</h2>
+                <p><strong>Consultations:</strong> Lun-Sam: 8h-19h<br>
+                <strong>Urgences:</strong> 24h/24 - 7j/7<br>
+                <strong>Laboratoire:</strong> Lun-Sam: 7h-18h</p>
+                
+                <h2>🚑 Ambulances</h2>
+                <p><strong>Numéro d'urgence:</strong> 144 ou 01 23 45 67</p>
+            </div>
+        </div>
+    </div>
+
+    <footer><p>&copy; 2024 Hôpital Privé Sangano - Fondateur: Robert</p></footer>
+    <script src="script.js"></script>
+</body>
+</html>
+```
+
+📄 Page 4 - Consultations (consultations.html)
+
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hôpital Sangano - Nos soins</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo"><h1>🏥 Hôpital Privé Sangano</h1></div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="naviguerVers('index.html')">🏠 Accueil</button>
+                <button class="nav-btn" onclick="naviguerVers('consultations.html')">🩺 Soins</button>
+                <button class="nav-btn" onclick="naviguerVers('panier-soins.html')">🧾 Facture <span id="panier-count" style="background:red; border-radius:50%; padding:0 5px">0</span></button>
+                <button class="nav-btn" onclick="naviguerVers('paiement.html')">💳 Paiement</button>
+                <button class="nav-btn" onclick="naviguerVers('admin-robert.html')">👑 Admin</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>🩺 Nos services et consultations</h1>
+        <p>Sélectionnez les soins que vous souhaitez. Ils seront ajoutés à votre facture.</p>
+        <div id="consultations-grid" class="consultations-grid"></div>
+    </div>
+
+    <footer><p>&copy; 2024 Hôpital Privé Sangano</p></footer>
+    <script src="script.js"></script>
+</body>
+</html>
+```
+
+📄 Page 5 - Panier / Facture (panier-soins.html)
+
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hôpital Sangano - Ma facture</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo"><h1>🏥 Hôpital Privé Sangano</h1></div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="naviguerVers('index.html')">🏠 Accueil</button>
+                <button class="nav-btn" onclick="naviguerVers('consultations.html')">🩺 Ajouter soins</button>
+                <button class="nav-btn" onclick="naviguerVers('paiement.html')">💳 Payer</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>🧾 Ma facture</h1>
+        <div id="cart-items"></div>
+        <div id="cart-total" class="cart-total" style="margin-top:1rem"></div>
+        <div id="cart-tva" class="cart-total"></div>
+        <div id="cart-grand-total" class="cart-total" style="font-size:1.5rem; color:#c0392b"></div>
+        <div style="display: flex; gap:1rem; justify-content: flex-end; margin-top:1.5rem">
+            <button class="btn" onclick="naviguerVers('consultations.html')">➕ Ajouter des soins</button>
+            <button class="btn btn-success" onclick="naviguerVers('paiement.html')">💳 Payer maintenant</button>
+        </div>
+    </div>
+
+    <footer><p>&copy; 2024 Hôpital Privé Sangano</p></footer>
+    <script src="script.js"></script>
+</body>
+</html>
+```
+
+📄 Page 6 - Paiement (paiement.html)
+
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hôpital Sangano - Paiement</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo"><h1>🏥 Hôpital Privé Sangano</h1></div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="naviguerVers('panier-soins.html')">← Retour facture</button>
+                <button class="nav-btn" onclick="naviguerVers('index.html')">🏠 Accueil</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>💳 Paiement des soins</h1>
+        
+        <div class="payment-summary">
+            <h3>Récapitulatif</h3>
+            <div id="cart-summary"></div>
+        </div>
+        
+        <div class="payment-form">
+            <div class="form-group">
+                <label>Mode de paiement</label>
+                <select id="methode-paiement">
+                    <option value="Mobile Money">📱 Mobile Money (Orange Money / MTN)</option>
+                    <option value="Carte bancaire">💳 Carte bancaire</option>
+                    <option value="Espèces">💰 Espèces (au guichet)</option>
+                    <option value="Assurance">🏥 Assurance maladie</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Nom du patient</label>
+                <input type="text" id="patient-nom" placeholder="Nom complet">
+            </div>
+            
+            <div class="form-group">
+                <label>Numéro de téléphone (pour Mobile Money)</label>
+                <input type="tel" placeholder="01 23 45 67">
+            </div>
+            
+            <button id="btn-paiement" class="btn btn-success">✅ Confirmer le paiement</button>
+        </div>
+    </div>
+
+    <footer><p>&copy; 2024 Hôpital Privé Sangano</p></footer>
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('cart-summary').innerHTML = `
+            <p>Total à payer: <strong>${calculerTotalAvecTVA().toLocaleString()} FCFA</strong></p>
+            <p>Dont TVA médicale (7%): ${calculerTVA().toLocaleString()} FCFA</p>
+        `;
+        if(sessionUtilisateur) {
+            document.getElementById('patient-nom').value = sessionUtilisateur.nom;
+        }
+    </script>
+</body>
+</html>
+```
+
+📄 Page 7 - Facture finale (facture.html)
+
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hôpital Sangano - Facture</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo"><h1>🏥 Hôpital Privé Sangano</h1></div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="naviguerVers('index.html')">🏠 Accueil</button>
+                <button class="nav-btn" onclick="naviguerVers('consultations.html')">🩺 Nouvelle consultation</button>
+                <button class="nav-btn" onclick="window.print()">🖨️ Imprimer</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>🧾 Facture officielle</h1>
+        <div id="facture-details"></div>
+    </div>
+
+    <footer><p>&copy; 2024 Hôpital Privé Sangano</p></footer>
+    <script src="script.js"></script>
+</body>
+</html>
+```
+
+📄 Page 8 - Admin Robert (admin-robert.html)
+
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Hôpital Sangano</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo"><h1>👑 Espace Admin - Hôpital Sangano</h1></div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="naviguerVers('index.html')">🏠 Accueil</button>
+                <button class="nav-btn" onclick="naviguerVers('admin-patients.html')">👥 Patients</button>
+                <button class="nav-btn" onclick="naviguerVers('admin-paiements.html')">💰 Paiements</button>
+                <button class="nav-btn" onclick="naviguerVers('connexion.html')">🚪 Déconnexion</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>👑 Robert - Administrateur Fondateur</h1>
+        <p>Bienvenue dans votre tableau de bord de gestion de l'Hôpital Privé Sangano.</p>
+        
+        <div class="stats-grid">
+            <div class="stat-card"><h3>💰 Recettes totales</h3><div class="number" id="stat-recettes">0</div></div>
+            <div class="stat-card"><h3>👥 Patients enregistrés</h3><div class="number" id="stat-patients">0</div></div>
+            <div class="stat-card"><h3>🩺 Consultations</h3><div class="number" id="stat-consultations">0</div></div>
+            <div class="stat-card"><h3>📊 Recettes du mois</h3><div class="number" id="stat-mois">0</div></div>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap:1.5rem">
+            <div class="admin-card">
+                <h2>📋 Derniers paiements</h2>
+                <div id="derniers-paiements" style="max-height:300px; overflow-y:auto"></div>
+            </div>
+            <div class="admin-card">
+                <h2>⚙️ Actions rapides</h2>
+                <button class="btn" onclick="naviguerVers('admin-patients.html')">👥 Gérer les patients</button><br><br>
+                <button class="btn" onclick="naviguerVers('admin-paiements.html')">💰 Historique des paiements</button><br><br>
+                <button class="btn btn-success" onclick="alert('Rapport exporté en PDF')">📄 Exporter rapport</button>
+            </div>
+        </div>
+    </div>
+
+    <footer><p>&copy; 2024 Hôpital Privé Sangano - Fondateur: Robert</p></footer>
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('stat-recettes').textContent = (stats.totalRecettes || 0).toLocaleString() + ' FCFA';
+        document.getElementById('stat-patients').textContent = patients.length;
+        document.getElementById('stat-consultations').textContent = stats.nbConsultations || 0;
+        document.getElementById('stat-mois').textContent = (stats.recettesMois || 0).toLocaleString() + ' FCFA';
+        
+        const derniersDiv = document.getElementById('derniers-paiements');
+        if(paiementsHistorique.length > 0) {
+            derniersDiv.innerHTML = paiementsHistorique.slice(-5).reverse().map(p => `
+                <div style="border-bottom:1px solid #ddd; padding:0.5rem">
+                    <strong>${p.patientNom}</strong> - ${p.montant.toLocaleString()} FCFA<br>
+                    <small>${p.date} - ${p.methode}</small>
+                </div>
+            `).join('');
+        } else {
+            derniersDiv.innerHTML = '<p>Aucun paiement enregistré</p>';
+        }
+    </script>
+</body>
+</html>
+```
+
+📄 Page 9 - Admin Patients (admin-patients.html)
+
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Patients Sangano</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo"><h1>👥 Gestion des patients</h1></div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="naviguerVers('admin-robert.html')">← Retour</button>
+                <button class="nav-btn" onclick="naviguerVers('index.html')">🏠 Accueil</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>👥 Liste des patients et personnels</h1>
+        
+        <div class="admin-card" style="margin-bottom:2rem">
+            <h2>➕ Ajouter un patient</h2>
+            <form id="add-patient-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:1rem">
+                <input type="text" id="patient-nom" placeholder="Nom complet" required>
+                <input type="email" id="patient-email" placeholder="Email" required>
+                <input type="tel" id="patient-tel" placeholder="Téléphone">
+                <select id="patient-role">
+                    <option value="patient">Patient</option>
+                    <option value="medecin">Médecin</option>
+                    <option value="admin">Administrateur</option>
+                </select>
+                <button type="submit" class="btn">➕ Ajouter</button>
+            </form>
+        </div>
+        
+        <h2>📋 Liste complète</h2>
+        <table class="admin-table">
+            <thead><tr><th>ID</th><th>Nom</th><th>Email</th><th>Téléphone</th><th>Rôle</th><th>Actions</th></tr></thead>
+            <tbody id="patients-list"></tbody>
+        </table>
+    </div>
+
+    <footer><p>&copy; 2024 Hôpital Privé Sangano</p></footer>
+    <script src="script.js"></script>
+    <script>
+        function afficherPatients() {
+            const tbody = document.getElementById('patients-list');
+            if(!tbody) return;
+            tbody.innerHTML = '';
+            patients.forEach(p => {
+                const row = tbody.insertRow();
+                row.insertCell(0).textContent = p.id;
+                row.insertCell(1).textContent = p.nom;
+                row.insertCell(2).textContent = p.email;
+                row.insertCell(3).textContent = p.telephone || '-';
+                row.insertCell(4).innerHTML = `<span class="badge ${p.role === 'admin' ? 'badge-admin' : p.role === 'medecin' ? 'badge-admin' : 'badge-client'}">${p.role}</span>`;
+                const actions = row.insertCell(5);
+                if(p.id !== 1) {
+                    actions.innerHTML = `<button class="btn btn-danger" onclick="supprimerPatient(${p.id})">🗑 Supprimer</button>`;
+                } else {
+                    actions.innerHTML = '<span class="badge badge-admin">Fondateur</span>';
+                }
+            });
+        }
+        
+        function supprimerPatient(id) {
+            if(id === 1) { alert('Impossible de supprimer le fondateur Robert'); return; }
+            patients = patients.filter(p => p.id !== id);
+            localStorage.setItem('patients_sangano', JSON.stringify(patients));
+            afficherPatients();
+            afficherMessage('Patient supprimé', 'success');
+        }
+        
+        document.getElementById('add-patient-form')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nom = document.getElementById('patient-nom').value;
+            const email = document.getElementById('patient-email').value;
+            const telephone = document.getElementById('patient-tel').value;
+            const role = document.getElementById('patient-role').value;
+            const newId = patients.length + 1;
+            patients.push({ id: newId, nom, email, role, motDePasse: 'password', telephone });
+            localStorage.setItem('patients_sangano', JSON.stringify(patients));
+            afficherPatients();
+            this.reset();
+            afficherMessage('Patient ajouté !', 'success');
+        });
+        
+        afficherPatients();
+    </script>
+</body>
+</html>
+```
+
+📄 Page 10 - Admin Paiements (admin-paiements.html)
+
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Historique paiements</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo"><h1>💰 Historique des paiements</h1></div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="naviguerVers('admin-robert.html')">← Retour</button>
+                <button class="nav-btn" onclick="naviguerVers('index.html')">🏠 Accueil</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>💰 Tous les paiements effectués</h1>
+        
+        <div class="stats-grid">
+            <div class="stat-card"><h3>Total encaissé</h3><div class="number" id="total-encaisse">0</div></div>
+            <div class="stat-card"><h3>Nombre de transactions</h3><div class="number" id="nb-transactions">0</div></div>
+        </div>
+        
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Patient</th>
+                    <th>Montant</th>
+                    <th>Méthode</th>
+                    <th>Date</th>
+                    <th>Détails</th>
+                </tr>
+            </thead>
+            <tbody id="paiements-list"></tbody>
+        </table>
+    </div>
+
+    <footer><p>&copy; 2024 Hôpital Privé Sangano</p></footer>
+    <script src="script.js"></script>
+    <script>
+        function afficherPaiements() {
+            const tbody = document.getElementById('paiements-list');
+            if(!tbody) return;
+            tbody.innerHTML = '';
+            let total = 0;
+            paiementsHistorique.forEach(p => {
+                total += p.montant;
+                const row = tbody.insertRow();
+                row.insertCell(0).textContent = p.id;
+                row.insertCell(1).textContent = p.patientNom;
+                row.insertCell(2).textContent = p.montant.toLocaleString() + ' FCFA';
+                row.insertCell(3).textContent = p.methode;
+                row.insertCell(4).textContent = p.date;
+                row.insertCell(5).innerHTML = `<button class="btn" onclick="afficherDetails(${p.id})">📋 Voir</button>`;
+            });
+            document.getElementById('total-encaisse').textContent = total.toLocaleString() + ' FCFA';
+            document.getElementById('nb-transactions').textContent = paiementsHistorique.length;
+        }
+        
+        function afficherDetails(id) {
+            const paiement = paiementsHistorique.find(p => p.id === id);
+            if(paiement) {
+                let details = `Facture #${paiement.id}\nPatient: ${paiement.patientNom}\n\nSoins:\n`;
+                paiement.soins.forEach(s => {
+                    details += `- ${s.nom}: ${s.quantite} x ${s.prix.toLocaleString()} FCFA\n`;
+                });
+                details += `\nTotal: ${paiement.montant.toLocaleString()} FCFA\nMéthode: ${paiement.methode}`;
+                alert(details);
+            }
+        }
+        
+        afficherPaiements();
+    </script>
+</body>
+</html>
+```
+
+---
+
+✅ Récapitulatif des 10 pages :
+
+# Page Fichier Fonction
+1 Accueil index.html Présentation de l'hôpital
+2 Connexion connexion.html Authentification
+3 Contact contact.html Formulaire + coordonnées
+4 Consultations consultations.html Liste des soins disponibles
+5 Panier/Facture panier-soins.html Récapitulatif des soins
+6 Paiement paiement.html Paiement sécurisé
+7 Facture finale facture.html Reçu officiel
+8 Admin Robert admin-robert.html Dashboard fondateur
+9 Admin Patients admin-patients.html Gestion patients
+10 Admin Paiements admin-paiements.html Historique transactions
+
+Toutes les pages sont liées entre elles avec des boutons de navigation, le design est professionnel et adapté à un hôpital privé.

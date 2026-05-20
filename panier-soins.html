@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hôpital Sangano - Ma facture</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo"><h1>🏥 Hôpital Privé Sangano</h1></div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="naviguerVers('index.html')">🏠 Accueil</button>
+                <button class="nav-btn" onclick="naviguerVers('consultations.html')">🩺 Ajouter soins</button>
+                <button class="nav-btn" onclick="naviguerVers('paiement.html')">💳 Payer</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>🧾 Ma facture</h1>
+        <div id="cart-items"></div>
+        <div id="cart-total" class="cart-total" style="margin-top:1rem"></div>
+        <div id="cart-tva" class="cart-total"></div>
+        <div id="cart-grand-total" class="cart-total" style="font-size:1.5rem; color:#c0392b"></div>
+        <div style="display: flex; gap:1rem; justify-content: flex-end; margin-top:1.5rem">
+            <button class="btn" onclick="naviguerVers('consultations.html')">➕ Ajouter des soins</button>
+            <button class="btn btn-success" onclick="naviguerVers('paiement.html')">💳 Payer maintenant</button>
+        </div>
+    </div>
+
+    <footer><p>2026 Hôpital Privé Sangano</p>
+         <i>Ir Robert admin</i>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

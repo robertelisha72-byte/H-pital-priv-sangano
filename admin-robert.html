@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Hôpital Sangano</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo"><h1>👑 Espace Admin - Hôpital Sangano</h1></div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="naviguerVers('index.html')">🏠 Accueil</button>
+                <button class="nav-btn" onclick="naviguerVers('admin-patients.html')">👥 Patients</button>
+                <button class="nav-btn" onclick="naviguerVers('admin-paiements.html')">💰 Paiements</button>
+                <button class="nav-btn" onclick="naviguerVers('connexion.html')">🚪 Déconnexion</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>👑 Robert - Administrateur Fondateur</h1>
+        <p>Bienvenue dans votre tableau de bord de gestion de l'Hôpital Privé Sangano.</p>
+        
+        <div class="stats-grid">
+            <div class="stat-card"><h3>💰 Recettes totales</h3><div class="number" id="stat-recettes">0</div></div>
+            <div class="stat-card"><h3>👥 Patients enregistrés</h3><div class="number" id="stat-patients">0</div></div>
+            <div class="stat-card"><h3>🩺 Consultations</h3><div class="number" id="stat-consultations">0</div></div>
+            <div class="stat-card"><h3>📊 Recettes du mois</h3><div class="number" id="stat-mois">0</div></div>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap:1.5rem">
+            <div class="admin-card">
+                <h2>📋 Derniers paiements</h2>
+                <div id="derniers-paiements" style="max-height:300px; overflow-y:auto"></div>
+            </div>
+            <div class="admin-card">
+                <h2>⚙️ Actions rapides</h2>
+                <button class="btn" onclick="naviguerVers('admin-patients.html')">👥 Gérer les patients</button><br><br>
+                <button class="btn" onclick="naviguerVers('admin-paiements.html')">💰 Historique des paiements</button><br><br>
+                <button class="btn btn-success" onclick="alert('Rapport exporté en PDF')">📄 Exporter rapport</button>
+            </div>
+        </div>
+    </div>
+
+    <footer><p>2026 Hôpital Privé Sangano</p>
+         <i>Ir Robert admin</i>
+    </footer>
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('stat-recettes').textContent = (stats.totalRecettes || 0).toLocaleString() + ' FCFA';
+        document.getElementById('stat-patients').textContent = patients.length;
+        document.getElementById('stat-consultations').textContent = stats.nbConsultations || 0;
+        document.getElementById('stat-mois').textContent = (stats.recettesMois || 0).toLocaleString() + ' FCFA';
+        
+        const derniersDiv = document.getElementById('derniers-paiements');
+        if(paiementsHistorique.length > 0) {
+            derniersDiv.innerHTML = paiementsHistorique.slice(-5).reverse().map(p => `
+                <div style="border-bottom:1px solid #ddd; padding:0.5rem">
+                    <strong>${p.patientNom}</strong> - ${p.montant.toLocaleString()} FCFA<br>
+                    <small>${p.date} - ${p.methode}</small>
+                </div>
+            `).join('');
+        } else {
+            derniersDiv.innerHTML = '<p>Aucun paiement enregistré</p>';
+        }
+    </script>
+</body>
+</html>

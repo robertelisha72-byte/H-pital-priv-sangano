@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hôpital Sangano - Connexion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo"><h1>🏥 Hôpital Privé Sangano</h1></div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="naviguerVers('index.html')">🏠 Accueil</button>
+                <button class="nav-btn" onclick="naviguerVers('connexion.html')">🔑 Connexion</button>
+                <button class="nav-btn" onclick="naviguerVers('contact.html')">📞 Contact</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>🔐 Connexion à votre espace patient</h1>
+        <form id="login-form" class="login-form">
+            <div class="form-group">
+                <label>📧 Email</label>
+                <input type="email" id="email" required placeholder="exemple@email.com">
+            </div>
+            <div class="form-group">
+                <label>🔒 Mot de passe</label>
+                <input type="password" id="password" required placeholder="Entrez votre mot de passe">
+            </div>
+            <button type="submit" class="btn">Se connecter</button>
+        </form>
+        <div style="margin-top: 2rem; padding:1rem; background:#f0f7fc; border-radius:10px">
+            <p style="text-align: center; margin:0"><strong>🔑 Comptes de démonstration:</strong><br>
+            👑 Admin Robert: robert@sangano.com / admin123<br>
+            👩‍⚕️ Dr akida: marie@sangano.com / doctor123<br>
+            👤 Patient: jean@email.com / patient123</p>
+        </div>
+    </div>
+
+    <footer><p>2026 Hôpital Privé Sangano</p>
+         <i>Ir Robert admin</i>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

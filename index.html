@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hôpital Privé Sangano - Accueil</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <h1>🏥 HÔPITAL PRIVÉ SANGANO</h1>
+                <p>Des soins de qualité, au service de votre santé</p>
+            </div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="naviguerVers('index.html')">🏠 Accueil</button>
+                <button class="nav-btn" onclick="naviguerVers('consultations.html')">🩺 Consultations</button>
+                <button class="nav-btn" onclick="naviguerVers('panier-soins.html')">🧾 Ma facture <span id="panier-count" style="background:red; border-radius:50%; padding:0 5px; margin-left:5px">0</span></button>
+                <button class="nav-btn" onclick="naviguerVers('paiement.html')">💳 Paiement</button>
+                <button class="nav-btn" onclick="naviguerVers('contact.html')">📞 Contact</button>
+                <button class="nav-btn" onclick="naviguerVers('connexion.html')">🔑 Connexion</button>
+                <span id="session-user" style="margin-left: 1rem; color: #1b4f6e;"></span>
+                <button id="btn-deconnexion" class="nav-btn btn-danger">🚪 Déconnexion</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Bienvenue à l'Hôpital Privé Sangano</h1>
+        <p style="font-size:1.1rem; margin-bottom:1.5rem">Votre santé est notre priorité. Paiement sécurisé et services de qualité.</p>
+        
+        <div class="service-cards">
+            <div class="service-card" onclick="naviguerVers('consultations.html')">
+                <div class="service-icon">🩺</div>
+                <h3>Consultations</h3>
+                <p>Médecine générale et spécialisée</p>
+            </div>
+            <div class="service-card" onclick="naviguerVers('consultations.html')">
+                <div class="service-icon">🩻</div>
+                <h3>Imagerie médicale</h3>
+                <p>Radio, Scanner, IRM, Échographie</p>
+            </div>
+            <div class="service-card" onclick="naviguerVers('consultations.html')">
+                <div class="service-icon">🔬</div>
+                <h3>Laboratoire</h3>
+                <p>Analyses sanguines et biologiques</p>
+            </div>
+            <div class="service-card" onclick="naviguerVers('consultations.html')">
+                <div class="service-icon">🏥</div>
+                <h3>Hospitalisation</h3>
+                <p>Chambres modernes et confortables</p>
+            </div>
+        </div>
+        
+        <h2>⭐ Nos atouts</h2>
+        <ul style="margin-left:2rem; line-height:2">
+            <li>👨‍⚕️ Médecins expérimentés disponibles 24h/24</li>
+            <li>💳 Paiement sécurisé (Mobile Money, Carte, Espèces)</li>
+            <li>📋 Facturation électronique immédiate</li>
+            <li>🏆 Agréé par l'État depuis 2010</li>
+        </ul>
+        
+        <div style="background:#f0f7fc; padding:1.5rem; border-radius:15px; margin-top:1.5rem">
+            <h2>🕐 Horaires d'ouverture</h2>
+            <p>📍 Urgences: 24h/24 - 7j/7<br>
+            🩺 Consultations: Lundi - Samedi: 8h00 - 15h00<br>
+            📞 Service client: +243 970779971</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>2026 Hôpital Privé Sangano</p>
+        <i>Ir Robert admin</i>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

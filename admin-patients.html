@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Patients Sangano</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo"><h1>👥 Gestion des patients</h1></div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="naviguerVers('admin-robert.html')">← Retour</button>
+                <button class="nav-btn" onclick="naviguerVers('index.html')">🏠 Accueil</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>👥 Liste des patients et personnels</h1>
+        
+        <div class="admin-card" style="margin-bottom:2rem">
+            <h2>➕ Ajouter un patient</h2>
+            <form id="add-patient-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:1rem">
+                <input type="text" id="patient-nom" placeholder="Nom complet" required>
+                <input type="email" id="patient-email" placeholder="Email" required>
+                <input type="tel" id="patient-tel" placeholder="Téléphone">
+                <select id="patient-role">
+                    <option value="patient">Patient</option>
+                    <option value="medecin">Médecin</option>
+                    <option value="admin">Administrateur</option>
+                </select>
+                <button type="submit" class="btn">➕ Ajouter</button>
+            </form>
+        </div>
+        
+        <h2>📋 Liste complète</h2>
+        <table class="admin-table">
+            <thead><tr><th>ID</th><th>Nom</th><th>Email</th><th>Téléphone</th><th>Rôle</th><th>Actions</th></tr></thead>
+            <tbody id="patients-list"></tbody>
+        </table>
+    </div>
+
+    <footer><p>2026 Hôpital Privé Sangano</p>
+         <i>Ir Robert admin</i>
+    </footer>
+    <script src="script.js"></script>
+    <script>
+        function afficherPatients() {
+            const tbody = document.getElementById('patients-list');
+            if(!tbody) return;
+            tbody.innerHTML = '';
+            patients.forEach(p => {
+                const row = tbody.insertRow();
+                row.insertCell(0).textContent = p.id;
+                row.insertCell(1).textContent = p.nom;
+                row.insertCell(2).textContent = p.email;
+                row.insertCell(3).textContent = p.telephone || '-';
+                row.insertCell(4).innerHTML = `<span class="badge ${p.role === 'admin' ? 'badge-admin' : p.role === 'medecin' ? 'badge-admin' : 'badge-client'}">${p.role}</span>`;
+                const actions = row.insertCell(5);
+                if(p.id !== 1) {
+                    actions.innerHTML = `<button class="btn btn-danger" onclick="supprimerPatient(${p.id})">🗑 Supprimer</button>`;
+                } else {
+                    actions.innerHTML = '<span class="badge badge-admin">Fondateur</span>';
+                }
+            });
+        }
+        
+        function supprimerPatient(id) {
+            if(id === 1) { alert('Impossible de supprimer le fondateur Robert'); return; }
+            patients = patients.filter(p => p.id !== id);
+            localStorage.setItem('patients_sangano', JSON.stringify(patients));
+            afficherPatients();
+            afficherMessage('Patient supprimé', 'success');
+        }
+        
+        document.getElementById('add-patient-form')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nom = document.getElementById('patient-nom').value;
+            const email = document.getElementById('patient-email').value;
+            const telephone = document.getElementById('patient-tel').value;
+            const role = document.getElementById('patient-role').value;
+            const newId = patients.length + 1;
+            patients.push({ id: newId, nom, email, role, motDePasse: 'password', telephone });
+            localStorage.setItem('patients_sangano', JSON.stringify(patients));
+            afficherPatients();
+            this.reset();
+            afficherMessage('Patient ajouté !', 'success');
+        });
+        
+        afficherPatients();
+    </script>
+</body>
+</html>

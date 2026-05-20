@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hôpital Sangano - Contact</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo"><h1>🏥 Hôpital Privé Sangano</h1></div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="naviguerVers('index.html')">🏠 Accueil</button>
+                <button class="nav-btn" onclick="naviguerVers('consultations.html')">🩺 Consultations</button>
+                <button class="nav-btn" onclick="naviguerVers('connexion.html')">🔑 Connexion</button>
+                <button class="nav-btn" onclick="naviguerVers('contact.html')">📞 Contact</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>📞 Contactez l'Hôpital Sangano</h1>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap:2rem">
+            <div>
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label>Votre nom complet</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Votre email</label>
+                        <input type="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Téléphone</label>
+                        <input type="tel" placeholder="01 23 45 67">
+                    </div>
+                    <div class="form-group">
+                        <label>Votre message</label>
+                        <textarea rows="5" required placeholder="Décrivez votre besoin..."></textarea>
+                    </div>
+                    <button type="submit" class="btn">📨 Envoyer le message</button>
+                </form>
+            </div>
+            <div>
+                <h2>📍 Nos coordonnées</h2>
+                <p><strong>📞 Urgences 24h/24:</strong> +243 970 779 971</p>
+                <p><strong>📧 Email:</strong> robertelisha72@gmail.com</p>
+                <p><strong>📍 Adresse:</strong> Boulevard de la Paix, Rdc Bukavu/Kabamba</p>
+                
+                <h2>🕐 Horaires</h2>
+                <p><strong>Consultations:</strong> Lun-Sam: 8h-15h<br>
+                <strong>Urgences:</strong> 24h/24 - 7j/7<br>
+                <strong>Laboratoire:</strong> Lun-Sam: 7h-15h</p>
+                
+                <h2>🚑 Ambulances</h2>
+                <p><strong>Numéro d'urgence:</strong> 144, ou 199</p>
+            </div>
+        </div>
+    </div>
+
+    <footer><p> 2026 Hôpital Privé Sangano</p>
+         <i>Ir Robert admin</i>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
